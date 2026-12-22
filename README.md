@@ -42,7 +42,7 @@ KATUARY is also a personal learning project. I'm developing it primarily myself 
 - **Rust / Cargo** — Tauri's native application foundation
 - **npm** — Package management
 
-The KATCODED CUTE_COZY design system, PixelKat and the Tiny Chaos Crew form the planned visual foundation. My local app builds can include the full CUTE_COZY library. The library, private assets and personal data stay outside the public GitHub repository.
+The KATCODED CUTE_COZY design system, PixelKat and the Tiny Chaos Crew form the visual foundation. My local app builds can include the full CUTE_COZY library. The library, private assets and personal data stay outside the public GitHub repository.
 
 ---
 
@@ -80,7 +80,7 @@ Tauri launches the development server and opens the native application window.
 
 The macOS development app has a header, a collapsible sidebar and a central workspace with eleven placeholder pages. It opens on the dashboard and restores the previous window size, window position and sidebar state across restarts.
 
-Workspace features, storage for workspace data and CUTE_COZY integration are planned.
+The CUTE_COZY interface is in place. The calendar is the next planned workspace feature.
 
 ---
 

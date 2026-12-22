@@ -33,11 +33,11 @@ Die zugehörigen Anforderungen stehen in `PROJECT_REQUIREMENTS.md`.
 | ---- | -------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------ |
 | T001 | KAT      | KATUARY mit `npm run tauri dev` starten. (FR001)                                            | Ein eigenständiges macOS-Fenster öffnet sich und zeigt die Anwendung.                     | Passed |
 | T002 | KAT      | Prüfen, ob das generierte React-/TypeScript-Projekt erfolgreich gebaut werden kann. (FR002) | Der Frontend-Build läuft ohne Fehler durch.                                               | Passed |
-| T003 | KAT      | CUTE_COZY in die Anwendung einbinden. (FR003)                                               | Die vorgesehenen Styles werden geladen und auf die entsprechenden UI-Elemente angewendet. | Open   |
+| T003 | KAT      | CUTE_COZY in die Anwendung einbinden. (FR003)                                               | Die vorgesehenen Styles werden geladen und auf die entsprechenden UI-Elemente angewendet. | Passed |
 | T004 | KAT      | Die eigene KATUARY-Begrüßung anzeigen.                                                      | Die Begrüßung erscheint anstelle der Tauri-Demo-Inhalte.                                  | Passed |
 | T005 | KAT      | Das KATUARY-Hauptfenster überprüfen. (FR004)                                                | Header, schmale Sidebar und Arbeitsbereich werden korrekt dargestellt.                    | Passed |
 | T006 | KAT      | Sidebar ein- und ausklappen. (FR005)                                                        | Die Sidebar wechselt zwischen beiden Zuständen; der Arbeitsbereich bleibt benutzbar.      | Passed |
-| T007 | KAT      | Zwischen den ersten Workspace-Ansichten navigieren. (FR006)                                 | Die ausgewählte Ansicht erscheint und der aktive Navigationspunkt wird hervorgehoben.     | Manual Check |
+| T007 | KAT      | Zwischen den ersten Workspace-Ansichten navigieren. (FR006)                                 | Die ausgewählte Ansicht erscheint und der aktive Navigationspunkt wird hervorgehoben.     | Passed |
 | T008 | KAT      | Dashboard mit Beispielwidgets öffnen. (FR007, FR008)                                        | Das Dashboard zeigt mehrere eigenständige Widget-Bereiche an.                             | Open   |
 | T009 | KAT      | Fenstergröße verändern. (FR004, FR008)                                                      | Sidebar, Arbeitsbereich und Widgets bleiben bei verschiedenen Fenstergrößen benutzbar.    | Open   |
 | T010 | KAT | Tür-Übung: Button zweimal klicken. | Statustext wechselt von geschlossen zu offen und zurück. | Passed |
@@ -48,6 +48,7 @@ Die zugehörigen Anforderungen stehen in `PROJECT_REQUIREMENTS.md`.
 | T015 | KAT | Sidebar-Zustand ändern und App neu starten. | Die Sidebar übernimmt den gespeicherten Zustand. | Passed |
 | T016 | KAT | Im nativen Fenster alle elf Navigationseinträge aufrufen. (FR006) | Zu jedem Eintrag erscheint die zugehörige Ansicht. | Passed |
 | T017 | CODEX | Rust und die Tauri-Registrierung des Window-State-Plugins prüfen. | Cargo-Prüfung läuft durch. Die erzeugte ACL kennt die Window-State-Berechtigungen für das Desktop-Hauptfenster. | Passed |
+| T018 | KAT / CODEX | CUTE_COZY-Savepoint visuell und technisch prüfen. | Die abgenommene Oberfläche und ihre lokalen Assets sind im Build vorhanden. | Passed |
 
 Die mit `KAT` markierten Fälle stammen aus der ursprünglichen Testplanung. `CODEX` kennzeichnet die Ergänzungen für diesen Zwischenstand.
 
@@ -131,9 +132,14 @@ Ein Status beschreibt das aktuelle Prüfergebnis, nicht den Implementierungsstan
 - **T013, T016:** Die App öffnet auf dem Dashboard. Alle elf Navigationseinträge zeigen die zugehörige Ansicht.
 - **T014, T015:** Fenstergröße, Fensterposition und der gespeicherte Sidebar-Zustand werden nach App-Neustart wiederhergestellt.
 
+### T018 · Operation Pixelbaby-Einzug
+
+- **Persönliche visuelle Abnahme durch Kat:** CUTE_COZY ist freigegeben. App Shell, Header, beide Sidebar-Zustände, alle elf Navigationsbereiche, aktive Hervorhebung und gleichmäßige Buttonhöhen und Abstände sind bestätigt. Dashboard mit PixelKat und der Tiny Chaos Crew sowie die Gestaltung aller zehn Unterseiten sind abgenommen. Floof, Nibbs und Plöpp sind Mädchen.
+- **Technische Prüfung durch Codex:** TypeScript, Vite-Build mit Basis `/` und Test-Unterpfad `/katuary-test/`, Asset-Pfade, Cargo offline mit Lockfile und `git diff --check` erfolgreich. Das eigene EAvA-Icon liegt unter `public/icons/magic-stars.svg`. Navigation und Zustandsspeicherung sind im Vergleich zum vorigen Savepoint unverändert.
+- **Vite-Hinweis:** Nur beim Test-Unterpfad konnte Vite die präfixierte öffentliche CSS-URL beim Build nicht direkt auflösen und ließ sie für die Laufzeit stehen. HTML-Link, kopiertes Stylesheet und dessen lokale Abhängigkeiten wurden im Build geprüft. Die lokale Tauri-Konfiguration verwendet die Standardbasis `/`, deren Build ohne diesen Hinweis durchlief.
+
 ### Offene Prüfungen
 
-- **T007:** Der Seitenwechsel ist unter T016 bestätigt. Für `nav-active` gibt es bisher keine CSS-Regel. Die sichtbare Hervorhebung steht aus.
 - **T009:** Die Prüfung verschiedener Fenstergrößen mit Widgets folgt, sobald diese verfügbar sind.
 - **Fenster:** Maximierungszustand, abweichende Monitorkonfiguration und erster Start ohne gespeicherten Zustand.
 - **Sidebar:** Erster Start ohne gespeicherten Wert, Wiederherstellung beider Zustände als getrennte Fälle und Verhalten bei nicht verfügbarem oder unerwartet befülltem `localStorage`.

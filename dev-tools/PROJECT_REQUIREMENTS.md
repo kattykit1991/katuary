@@ -29,7 +29,7 @@ Die Tabelle unterscheidet zwischen implementierten und tatsächlich überprüfte
 | ----- | --------------------------------------------------------------------------------------------------------- | -------------- | ------------ |
 | FR001 | KATUARY lässt sich unter macOS als eigenständiges Desktop-Fenster starten.                                | Done           | Passed       |
 | FR002 | Die Benutzeroberfläche verwendet React und TypeScript innerhalb der Tauri-Anwendung.                      | Done           | Passed       |
-| FR003 | Das vorhandene KATCODED-Designsystem CUTE_COZY wird für die KATUARY-Oberfläche eingebunden und verwendet. | Open           | Not Reviewed |
+| FR003 | Das vorhandene KATCODED-Designsystem CUTE_COZY wird für die KATUARY-Oberfläche eingebunden und verwendet. | Done           | Passed       |
 
 ### Hauptfenster & Navigation
 
@@ -106,7 +106,7 @@ Die folgenden Anforderungen gehören zur bestätigten Designrichtung. Ihre Zuord
 
 Kat hat die aktuelle React-Oberfläche im nativen Tauri-Entwicklungsfenster genutzt. TypeScript und der Frontend-Build sind unter T002 dokumentiert (FR002).
 
-Kat hat Hauptfenster und Sidebar (T005, T006), Dashboard-Start (T013) und alle elf Seitenwechsel (T016) im macOS-Entwicklungsfenster bestätigt (FR004–FR007). T012 belegt die Zuordnung zusätzlich im Code. Die visuelle Hervorhebung (T007) und die Prüfung über verschiedene Fenstergrößen mit Widgets (T009) bleiben offen. Die frühere Tür-Übung ist separat unter T010 dokumentiert.
+Kat hat Hauptfenster und Sidebar (T005, T006), Dashboard-Start (T013) und alle elf Seitenwechsel (T016) im macOS-Entwicklungsfenster bestätigt (FR004–FR007). T012 belegt die Zuordnung zusätzlich im Code. Kat hat CUTE_COZY und die aktive Hervorhebung persönlich visuell abgenommen (FR003, T003, T007, T018). PixelKat und die Tiny Chaos Crew sind im Dashboard eingebunden. Der Widget-Anteil von FR026 und die Prüfung mit Widgets (T009) bleiben offen. Die frühere Tür-Übung ist separat unter T010 dokumentiert.
 
 Die fachlichen Anforderungen an Kalender, Aufgaben und weitere Workspace-Bereiche bleiben offen. Die lokale Speicherung von Fenster und Sidebar (T014, T015) betrifft Oberflächeneinstellungen. FR018 zu Workspace-Daten bleibt offen.
 

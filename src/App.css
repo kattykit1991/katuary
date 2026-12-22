@@ -1,163 +1,213 @@
-.logo.vite:hover {
-  filter: drop-shadow(0 0 2em #747bff);
-}
+/* =========================
+   1. APP SHELL & HEADER
+   ========================= */
 
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafb);
-}
-:root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
-
-  color: #0f0f0f;
-  background-color: #f6f6f6;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
-}
-
-.container {
-  margin: 0;
-  padding-top: 10vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-}
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: 0.75s;
-}
-
-.logo.tauri:hover {
-  filter: drop-shadow(0 0 2em #24c8db);
-}
-
-.row {
-  display: flex;
-  justify-content: center;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-
-a:hover {
-  color: #535bf2;
-}
-
-h1 {
-  text-align: center;
-}
-
-input,
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  color: #0f0f0f;
-  background-color: #ffffff;
-  transition: border-color 0.25s;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
-}
-
-button {
-  cursor: pointer;
-}
-
-button:hover {
-  border-color: #396cd8;
-}
-button:active {
-  border-color: #396cd8;
-  background-color: #e8e8e8;
-}
-
-input,
-button {
-  outline: none;
-}
-
-#greet-input {
-  margin-right: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f6f6f6;
-    background-color: #2f2f2f;
-  }
-
-  a:hover {
-    color: #24c8db;
-  }
-
-  input,
-  button {
-    color: #ffffff;
-    background-color: #0f0f0f98;
-  }
-  button:active {
-    background-color: #0f0f0f69;
-  }
+body {
+  margin: 0; /* Das Blankie-Fort reicht bis an den Fensterrand */
 }
 
 .app-shell {
-  display: flex; /* Header und restliches Layout zusammenhalten */
-  flex-direction: column; /* Untereinander statt nebeneinander */
-  min-height: 100vh; /* Blankie-Fort über die gesamte Fensterhöhe */
+  display: flex;
+  flex-direction: column;
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
 }
 
-/* =========================
-   APP LAYOUT
-   ========================= */
+.app-header {
+  flex: none; /* Bleibt oben, während unten gescrollt wird */
+  min-block-size: 3.75rem;
+  padding: .75rem clamp(1rem, 3vw, 2rem);
+  background: var(--kat-surface);
+  border-block-end: 1px solid var(--kat-art-border);
+}
+
+.app-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
 
 .app-layout {
   display: flex; /* Sidebar und Hauptinhalt nebeneinander */
-  flex: 1; /* Schnappt sich den übrigen Platz unter dem Header */
+  flex: 1;
+  min-block-size: 0; /* Die Scrollbereiche dürfen unter dem Header schrumpfen */
 }
 
 .app-content {
   flex: 1; /* Schnappt sich den übrigen verfügbaren Platz */
-  min-width: 0; /* Darf bei kleineren Fenstern schrumpfen */
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column; /* Navigation untereinander statt Button-Polonaise */
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 /* =========================
-   SIDEBAR STATES
+   2. SIDEBAR STATES
    ========================= */
 
 .sidebar {
-  flex-shrink: 0; /* Sidebar nicht vom Hauptinhalt zerquetschen lassen */
-  transition: width 0.3s ease; /* Statt BONK lieber weich einklappen */
+  display: flex;
+  flex: none; /* Sidebar nicht vom Hauptinhalt zerquetschen lassen */
+  flex-direction: column;
+  padding-block-start: .5rem;
+  background: var(--kat-surface);
+  border-inline-end: 1px solid var(--kat-art-border);
+  transition: inline-size var(--kat-duration) ease; /* Statt BONK lieber weich einklappen */
 }
 
 .sidebar-open {
-  width: 220px; /* Ausgeklappte Sidebar */
+  inline-size: clamp(8rem, 30vw, 13.75rem); /* Ausgeklappt bleibt auch im kleinen Fenster etwas Platz fürs Main */
 }
 
 .sidebar-closed {
-  width: 64px; /* Eingeklappte Sidebar */
+  inline-size: 4rem;
 }
 
-/* Beschriftung bei eingeklappter Sidebar verstecken */
+.kat-ui .sidebar-toggle {
+  align-self: flex-start;
+  inline-size: var(--kat-control-height);
+  block-size: var(--kat-control-height);
+  margin-inline-start: .5rem;
+  padding: .5rem;
+}
+
+.sidebar-closed .sidebar-toggle {
+  align-self: center;
+  margin-inline-start: 0;
+}
+
+.kat-ui .sidebar-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: var(--kat-control-height); /* Auch ein umgebrochenes Label schiebt die nächste Zeile nicht weg */
+  align-content: start; /* Die Navigation nach oben, auch wenn viel Platz da ist */
+  gap: .25rem;
+  min-block-size: 0;
+  margin-block-start: .5rem;
+  padding: .5rem; /* Luft für den Fokusrahmen am Scrollrand */
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.kat-ui .sidebar-nav button {
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding-block: 0; /* Zwei Textzeilen passen in die feste Höhe */
+  padding-inline: .5rem;
+  font-size: .875rem;
+}
+
+.kat-ui .sidebar-closed .sidebar-nav button {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.kat-ui .sidebar-nav .nav-active {
+  box-shadow: inset 0 0 0 1px var(--kat-strong);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.sidebar-label {
+  min-inline-size: 0; /* Lange Labels dürfen bei schmalem Fenster umbrechen */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
 .sidebar-closed .sidebar-label {
   display: none; /* Tschüss Text, Icon darf bleiben */
+}
+
+/* =========================
+   3. SEITEN & PLATZHALTER
+   ========================= */
+
+.workspace-page h1,
+.dashboard h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.page-placeholder {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-inline-size: 44rem;
+}
+
+.page-placeholder p,
+.dashboard-welcome p {
+  margin: 0;
+  color: var(--kat-text-muted);
+}
+
+.page-placeholder p {
+  flex: 1 1 10rem;
+}
+
+.page-placeholder-art {
+  inline-size: 5rem;
+  block-size: auto;
+}
+
+/* =========================
+   4. DASHBOARD
+   ========================= */
+
+.dashboard-welcome {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard-welcome-copy {
+  flex: 1 1 13rem; /* Bei wenig Platz zieht PixelKat in die nächste Zeile */
+  min-inline-size: 0;
+}
+
+.dashboard-welcome h1 {
+  margin-block-end: .5rem;
+}
+
+.dashboard-pixelkat {
+  display: block;
+  inline-size: clamp(7rem, 32%, 11rem);
+  block-size: auto;
+  margin-inline: auto;
+}
+
+.dashboard-divider {
+  align-self: center;
+}
+
+.dashboard-crew {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  inline-size: min(100%, 30rem);
+  margin: 0;
+  padding-inline-start: .75rem;
+}
+
+.dashboard-crew-art {
+  display: block;
+  inline-size: clamp(7rem, 44%, 12rem);
+  block-size: auto;
+}
+
+.dashboard-crew .kat-card__body {
+  display: grid;
+  flex: 1 1 9rem;
+  gap: .15rem;
+}
+
+.dashboard-crew strong {
+  font-family: var(--kat-font-display);
 }

@@ -7,9 +7,9 @@
 
 **Projekt:** KATUARY — Your Cozy Personal Workspace 👻💜
 
-**Aktueller Fokus:** Savepoint nach der macOS-Prüfung des App-Grundgerüsts. Die weitere Build Route startet bei den offenen Punkten in Stage 02. React-Auffrischung, Kat programmiert selbst.
+**Aktueller Fokus:** Das CUTE_COZY-Grundgerüst ist visuell abgenommen. Als nächster funktionaler Bereich ist der Kalender vorgesehen. React-Auffrischung, Kat programmiert selbst.
 
-**Ausgangspunkt:** Die frühere Tür-Übung ist durch das modulare Hauptfenster mit elf erreichbaren Seitengerüsten abgelöst. CUTE_COZY liegt lokal unter `public/styles/CUTE_COZY/`. Die Einbindung steht aus.
+**Ausgangspunkt:** Die frühere Tür-Übung ist durch das modulare Hauptfenster mit elf erreichbaren Seitengerüsten abgelöst. CUTE_COZY liegt lokal unter `public/styles/CUTE_COZY/`. Die Oberfläche nutzt das lokale Paket.
 
 ---
 
@@ -57,7 +57,7 @@ function toggle() {
 - [x] Der State lässt sich über einen Button ändern und der Statustext reagiert.
 - [x] Die bestätigte Ordnerstruktur ist angelegt.
 
-Die Tür ist eine Übung, keine fertige Sidebar. CUTE_COZY-Styling folgt nach der funktionalen Grundstruktur in Stage 02.
+Die Tür ist eine Übung, keine fertige Sidebar. Das CUTE_COZY-Styling wurde nach der funktionalen Grundstruktur in Stage 02 umgesetzt.
 
 ---
 
@@ -164,18 +164,18 @@ Mit der Setter-Funktion können wir den Zustand ändern. React rendert danach di
 - [x] Erste Navigationspunkte als UI-Elemente erstellen.
 - [x] Alle elf Seitengerüste über `activePage` und Conditional Rendering in `App.tsx` anbinden.
 - [x] Den ausgewählten Eintrag über `nav-active` kennzeichnen.
-- [ ] Aktuell ausgewählten Bereich sichtbar hervorheben.
+- [x] Aktuell ausgewählten Bereich sichtbar hervorheben.
 
 Die bestätigten Hauptbereiche stehen in `PROJECT_START.md`. Die Platzhalteransichten sind technisch zugeordnet. Kat hat alle Seitenwechsel im macOS-Fenster bestätigt. Die Nachweise stehen in `PROJECT_TESTING.md`.
 
 ### 4 · CUTE_COZY und Layout-Styling (nach funktionaler Grundstruktur)
 
 - [x] Vollständigen `CUTE_COZY`-Ordner nach `public/styles/CUTE_COZY/` kopieren.
-- [ ] In `index.html` das Stylesheet nach den Anweisungen der CUTE_COZY-README einbinden.
-- [ ] Prüfen, welche vorhandenen Styles aus dem Tauri-Startertemplate mit CUTE_COZY kollidieren könnten.
-- [ ] Die benötigte CUTE_COZY-Grundstruktur in der React-Oberfläche verwenden.
-- [ ] Schriftarten, Originalassets und Runtime-Dateien im lokalen Build prüfen. Die vollständige CUTE_COZY-Bibliothek darf im lokalen App-Build enthalten sein. Private Assets und Build-Ausgaben bleiben außerhalb des öffentlichen GitHub-Repositorys.
-- [ ] Starter-CSS auf Konflikte prüfen; CUTE_COZY-JavaScript nicht blind parallel zu React-Events aktivieren.
+- [x] In `index.html` das Stylesheet nach den Anweisungen der CUTE_COZY-README einbinden.
+- [x] Prüfen, welche vorhandenen Styles aus dem Tauri-Startertemplate mit CUTE_COZY kollidieren könnten.
+- [x] Die benötigte CUTE_COZY-Grundstruktur in der React-Oberfläche verwenden.
+- [x] Schriftarten, Originalassets und Runtime-Dateien im lokalen Build prüfen. Die vollständige CUTE_COZY-Bibliothek darf im lokalen App-Build enthalten sein. Private Assets und Build-Ausgaben bleiben außerhalb des öffentlichen GitHub-Repositorys.
+- [x] Kollidierende Starter-Styles bereinigen. Die React-Oberfläche verwendet die CUTE_COZY-Styles ohne das zusätzliche UI-Skript.
 
 Styling darf Codex erst auf ausdrücklichen Auftrag umsetzen. Kat behält die kreative Richtung und programmiert die Anwendungslogik.
 
@@ -210,7 +210,7 @@ In React wird `className` statt des HTML-Attributs `class` verwendet.
 - [x] Die Sidebar ein- und ausgeklappt werden kann.
 - [x] Die Hauptansicht über die Navigation gewechselt werden kann.
 - [ ] Das Layout bei unterschiedlichen Fenstergrößen benutzbar bleibt.
-- [ ] CUTE_COZY sichtbar integriert ist und keine erkennbaren Stylingkonflikte auftreten.
+- [x] CUTE_COZY sichtbar integriert und von Kat visuell abgenommen ist.
 
 ---
 

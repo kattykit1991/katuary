@@ -31,7 +31,7 @@ function App() {
   // =========================
 
   return (
-    <div className="app-shell">
+    <div className="app-shell kat-ui" data-kat-theme="cozy">
       {/* Fester Kopfbereich unseres Blankie-Forts */}
       <Header />
 
