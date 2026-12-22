@@ -39,7 +39,11 @@ Wenn eine Idee den aktuellen Build aktiv entführen will → kann sie auch als S
 in PROJECT_STATE.md geparkt werden.
 -->
 
-- …
+- Keine losen Ideen aktuell geparkt.
+
+  Website Studio ist inzwischen ein bestätigtes langfristiges Produktziel.
+  Die Funktionswünsche stehen in `PROJECT_START.md` und `PROJECT_REQUIREMENTS.md`;
+  technische Details werden erst bei der jeweiligen Umsetzung entschieden.
 
 ---
 

@@ -17,7 +17,7 @@ Diese Datei dokumentiert geplante und tatsächlich durchgeführte Tests für **K
 
 Der aktuelle Testumfang konzentriert sich auf das funktionierende Tauri-Grundgerüst und die ersten drei Entwicklungsstages:
 
-- STAGE 01 · CUTE_COZY integrieren
+- STAGE 01 · Eigenes Fundament
 - STAGE 02 · Hauptfenster und Sidebar
 - STAGE 03 · Dashboard-Grundstruktur
 
@@ -32,16 +32,24 @@ Die zugehörigen Anforderungen stehen in `PROJECT_REQUIREMENTS.md`.
 | ID   | Added by | Test                                                                                        | Expected Result                                                                           | Status |
 | ---- | -------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------ |
 | T001 | KAT      | KATUARY mit `npm run tauri dev` starten. (FR001)                                            | Ein eigenständiges macOS-Fenster öffnet sich und zeigt die Anwendung.                     | Passed |
-| T002 | KAT      | Prüfen, ob das generierte React-/TypeScript-Projekt erfolgreich gebaut werden kann. (FR002) | Der Frontend-Build läuft ohne Fehler durch.                                               | Open   |
+| T002 | KAT      | Prüfen, ob das generierte React-/TypeScript-Projekt erfolgreich gebaut werden kann. (FR002) | Der Frontend-Build läuft ohne Fehler durch.                                               | Passed |
 | T003 | KAT      | CUTE_COZY in die Anwendung einbinden. (FR003)                                               | Die vorgesehenen Styles werden geladen und auf die entsprechenden UI-Elemente angewendet. | Open   |
-| T004 | KAT      | Die eigene KATUARY-Begrüßung anzeigen.                                                      | Die Begrüßung erscheint anstelle der Tauri-Demo-Inhalte.                                  | Open   |
-| T005 | KAT      | Das KATUARY-Hauptfenster überprüfen. (FR004)                                                | Header, schmale Sidebar und Arbeitsbereich werden korrekt dargestellt.                    | Open   |
-| T006 | KAT      | Sidebar ein- und ausklappen. (FR005)                                                        | Die Sidebar wechselt zwischen beiden Zuständen; der Arbeitsbereich bleibt benutzbar.      | Open   |
-| T007 | KAT      | Zwischen den ersten Workspace-Ansichten navigieren. (FR006)                                 | Die ausgewählte Ansicht erscheint und der aktive Navigationspunkt wird hervorgehoben.     | Open   |
+| T004 | KAT      | Die eigene KATUARY-Begrüßung anzeigen.                                                      | Die Begrüßung erscheint anstelle der Tauri-Demo-Inhalte.                                  | Passed |
+| T005 | KAT      | Das KATUARY-Hauptfenster überprüfen. (FR004)                                                | Header, schmale Sidebar und Arbeitsbereich werden korrekt dargestellt.                    | Passed |
+| T006 | KAT      | Sidebar ein- und ausklappen. (FR005)                                                        | Die Sidebar wechselt zwischen beiden Zuständen; der Arbeitsbereich bleibt benutzbar.      | Passed |
+| T007 | KAT      | Zwischen den ersten Workspace-Ansichten navigieren. (FR006)                                 | Die ausgewählte Ansicht erscheint und der aktive Navigationspunkt wird hervorgehoben.     | Manual Check |
 | T008 | KAT      | Dashboard mit Beispielwidgets öffnen. (FR007, FR008)                                        | Das Dashboard zeigt mehrere eigenständige Widget-Bereiche an.                             | Open   |
 | T009 | KAT      | Fenstergröße verändern. (FR004, FR008)                                                      | Sidebar, Arbeitsbereich und Widgets bleiben bei verschiedenen Fenstergrößen benutzbar.    | Open   |
+| T010 | KAT | Tür-Übung: Button zweimal klicken. | Statustext wechselt von geschlossen zu offen und zurück. | Passed |
+| T011 | KAT | Dynamische Buttonbeschriftung der Tür prüfen. | Bei geschlossener Tür steht „Tür öffnen“, bei offener Tür „Tür schließen“. | Open |
+| T012 | CODEX | Alle elf Navigations-IDs statisch gegen `App.tsx` und die Feature-Komponenten abgleichen. (FR006, FR007) | Jede ID rendert genau eine zugeordnete Komponente. `home` ist der Startwert. | Passed |
+| T013 | CODEX | Aktuelles KATUARY-Fenster neu öffnen. (FR007) | Das Dashboard erscheint sofort als Startseite. | Passed |
+| T014 | KAT | Fenstergröße und Fensterposition ändern, App schließen und neu starten. | Die zuletzt gespeicherte Größe und Position werden wiederhergestellt. | Passed |
+| T015 | KAT | Sidebar-Zustand ändern und App neu starten. | Die Sidebar übernimmt den gespeicherten Zustand. | Passed |
+| T016 | KAT | Im nativen Fenster alle elf Navigationseinträge aufrufen. (FR006) | Zu jedem Eintrag erscheint die zugehörige Ansicht. | Passed |
+| T017 | CODEX | Rust und die Tauri-Registrierung des Window-State-Plugins prüfen. | Cargo-Prüfung läuft durch. Die erzeugte ACL kennt die Window-State-Berechtigungen für das Desktop-Hauptfenster. | Passed |
 
-Die Testfälle wurden als erste Testplanung für die gemeinsam festgelegten Entwicklungsziele zusammengestellt. `KAT` kennzeichnet hier die von Kat beauftragten Tests; es sind keine eigenständig durch Codex hinzugefügten Testfälle.
+Die mit `KAT` markierten Fälle stammen aus der ursprünglichen Testplanung. `CODEX` kennzeichnet die Ergänzungen für diesen Zwischenstand.
 
 ---
 
@@ -83,9 +91,53 @@ Ein Status beschreibt das aktuelle Prüfergebnis, nicht den Implementierungsstan
 - **Ergebnis:** Passed
 - **Nachweis:** Screenshot des geöffneten Desktop-Fensters vom 09.11.2026.
 
-**Prüfgrenze:** Der erfolgreiche Entwicklungsstart bestätigt noch keinen Release-Build, keine automatisierten Tests und keine späteren KATUARY-Funktionen.
+**Prüfgrenze:** Das Ergebnis bezieht sich auf den damaligen Entwicklungsstart. Die lokal installierbare App wird separat geprüft.
 
-Weitere Testergebnisse werden erst ergänzt, wenn die jeweiligen Prüfungen tatsächlich stattgefunden haben.
+### T004 · Eigene Begrüßung
+
+- **Geprüft:** 09.11.2026; beim Wiedereinstieg am 02.12.2026 erneut als Ausgangsstand verwendet.
+- **Durchgeführt von:** KAT
+- **Methode:** Manueller Sichttest im laufenden Tauri-Entwicklungsfenster.
+- **Beobachtet:** Eigene KATUARY-Begrüßung wurde statt der Demo angezeigt.
+- **Ergebnis:** Passed (bestätigter Gesprächs- und Screenshotnachweis).
+
+### T010 · Tür-Übung
+
+- **Geprüft am:** 02.12.2026
+- **Durchgeführt von:** KAT
+- **Methode:** Manueller Funktionstest im laufenden App-Fenster.
+- **Beobachtet:** Nach Einbau des States und des Buttons bestätigte Kat, dass die Tür-Übung funktioniert.
+- **Ergebnis:** Passed, auf Grundlage der Bestätigung von Kat im Chat. Kein unabhängig ausgeführter Test durch Nabi oder Codex.
+- **Prüfgrenze:** T011 (dynamische Türbeschriftung) wurde damals nicht gesondert ausgeführt und bleibt als historischer Fall zur abgelösten Übung offen. Die aktuelle Sidebar hat ihren eigenen Test T006.
+
+### T002 · TypeScript und Frontend-Build
+
+- **Geprüft im Savepoint-Abgleich vom 22.12.2026 · Durchgeführt von CODEX.**
+- `./node_modules/.bin/tsc --noEmit` und `npm run build -- --outDir <temporärer Ordner> --emptyOutDir` endeten mit Exit-Code 0. Vite erzeugte HTML-, JS- und CSS-Artefakte. Die temporäre Ausgabe wurde anschließend entfernt.
+- **Ergebnis:** Passed für TypeScript und den Frontend-Build.
+
+### T012 und T017 · Code, Cargo und Plugin-Berechtigungen
+
+- **Geprüft im Savepoint-Abgleich vom 22.12.2026 · Durchgeführt von CODEX.**
+- T012: Elf Sidebar-IDs haben je genau eine Render-Bedingung mit passendem Import und Default Export. `home` bleibt der Startwert. Die JavaScript-Ausgabe der Sidebar ist vor und nach der Kommentarbereinigung identisch.
+- T017: `cargo check --manifest-path src-tauri/Cargo.toml --locked --offline` lief auf macOS arm64 erfolgreich. Das Plugin ist in Rust registriert, die Rust- und npm-Lockfiles führen Version 2.5.1. Die generierte ACL bestätigt `window-state:default` für das Fenster `main` auf macOS, Windows und Linux. Das Standardset erlaubt Abfrage des Dateinamens, Wiederherstellen und Speichern. Im React-Code gibt es keine direkten Aufrufe der Plugin-Bindings.
+- `git diff --check HEAD` war ohne Befund. Die ungetrackten Kandidaten wurden zusätzlich auf Whitespace-Fehler geprüft.
+- **Ergebnis:** Passed für die genannten technischen Prüfungen. Die Prüfung des tatsächlichen Verhaltens stammt von Kat.
+
+### T005, T006, T013–T016 · Von Kat persönlich bestätigt
+
+- **Quelle:** Kats Bestätigung im Savepoint-Auftrag. Ausgeführt von Kat in der nativen macOS-Entwicklungsinstanz.
+- **T005, T006:** Header, Sidebar und Arbeitsbereich sind sichtbar. Das Layout reagiert beim Umschalten der Sidebar, der Header bleibt dabei unverändert.
+- **T013, T016:** Die App öffnet auf dem Dashboard. Alle elf Navigationseinträge zeigen die zugehörige Ansicht.
+- **T014, T015:** Fenstergröße, Fensterposition und der gespeicherte Sidebar-Zustand werden nach App-Neustart wiederhergestellt.
+
+### Offene Prüfungen
+
+- **T007:** Der Seitenwechsel ist unter T016 bestätigt. Für `nav-active` gibt es bisher keine CSS-Regel. Die sichtbare Hervorhebung steht aus.
+- **T009:** Die Prüfung verschiedener Fenstergrößen mit Widgets folgt, sobald diese verfügbar sind.
+- **Fenster:** Maximierungszustand, abweichende Monitorkonfiguration und erster Start ohne gespeicherten Zustand.
+- **Sidebar:** Erster Start ohne gespeicherten Wert, Wiederherstellung beider Zustände als getrennte Fälle und Verhalten bei nicht verfügbarem oder unerwartet befülltem `localStorage`.
+- **Lokale Installation:** Ein installierbarer Tauri-Build für Kat und dessen Startprüfung stehen aus. Der temporäre Vite-Build enthielt wie vorgesehen die lokale CUTE_COZY-Bibliothek aus `public/`. Die Bibliothek und die Build-Ausgaben bleiben von Git ausgeschlossen.
 
 ---
 

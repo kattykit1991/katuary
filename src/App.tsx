@@ -1,50 +1,61 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
+import { useState } from "react";
+import Sidebar from "./components/layout/Sidebar";
+import Header from "./components/layout/Header";
+import Dashboard from "./features/dashboard/Dashboard";
+import Calendar from "./features/calendar/Calendar";
+import Tasks from "./features/tasks/Tasks";
+import Notes from "./features/notes/Notes";
+import Dingsies from "./features/dingsies/Dingsies";
+import DevCenter from "./features/dev-center/DevCenter";
+import Creative from "./features/creative/Creative";
+import Eava from "./features/eava/Eava";
+import WebsiteStudio from "./features/website-studio/WebsiteStudio";
+import PrivateVault from "./features/private-vault/PrivateVault";
+import Settings from "./features/settings/Settings";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+  // =========================
+  // 1. STATES
+  // =========================
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
+  // Merkt sich, welcher Workspace-Bereich gerade geöffnet ist
+  const [activePage, setActivePage] = useState("home");
+
+  // activePage    → aktuell geöffnete Seite
+  // setActivePage → Funktion zum Wechseln der Seite
+  // "home"        → Dashboard beim App-Start anzeigen
+
+  // =========================
+  // 2. RENDER / UI
+  // =========================
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    <div className="app-shell">
+      {/* Fester Kopfbereich unseres Blankie-Forts */}
+      <Header />
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="app-layout">
+        {/* Aktuelle Seite und Funktion zum Seitenwechsel übergeben */}
+        <Sidebar activePage={activePage} onPageChange={setActivePage} />
+
+        {/* Hauptbereich für unsere verschiedenen Workspace-Seiten */}
+        <main className="app-content">
+          {/* Dashboard anzeigen, wenn Home ausgewählt ist */}
+          {activePage === "home" && <Dashboard />}
+          {activePage === "calendar" && <Calendar />}
+          {activePage === "tasks" && <Tasks />}
+          {activePage === "notes" && <Notes />}
+          {activePage === "dingsies" && <Dingsies />}
+          {activePage === "dev-center" && <DevCenter />}
+          {activePage === "creative" && <Creative />}
+          {activePage === "eava" && <Eava />}
+          {activePage === "website-studio" && <WebsiteStudio />}
+          {activePage === "private-vault" && <PrivateVault />}
+          {activePage === "settings" && <Settings />}
+        </main>
       </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
+    </div>
   );
 }
 

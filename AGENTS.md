@@ -285,6 +285,15 @@ Building software does not exist to maintain the Dev System.
 
 ---
 
+## 👻 KATUARY-SPECIFIC NOTES
+
+- Follow the confirmed feature-based frontend structure in `dev-tools/PROJECT_BUILD_GUIDE.md`. Create files as needed; avoid unrelated restructuring.
+- KATCOMMENTS™ v0.2 is the agreed comment style. Use natural German comments, useful explanations close to the code, numbered section headings for larger files, and small technical cheat sheets where helpful. Use the original Vaelira CSS and JavaScript references when available; do not invent access to them. Preserve existing personal comments and technical correctness. Check for the full style definition locally before relying on it; if unavailable, ask Kat when needed.
+- React is previously covered course material; support practical refreshers rather than defaulting to a beginner curriculum. Adjust the depth of explanations to Kat's request.
+- Do not expose private app data, secrets, or vault contents through logs, version control, AI tools, APIs or publishing. The planned Private Vault must be entirely local and isolated. Do not implement security-sensitive features or use real credentials without explicit authorization and adequate checks.
+
+---
+
 <!--
 MASTER AGENTS RULE
 
@@ -304,4 +313,4 @@ Default: COPY & KEEP. 👻
 ---
 
 > 👻 Part of **KAT · DEV TOOLS** · katcoded.de  
-> See `DEV_TOOLS_README.md` for information about this toolkit.
+> See `dev-tools/DEV_TOOLS_README.md` for information about this toolkit.

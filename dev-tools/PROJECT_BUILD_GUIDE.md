@@ -7,83 +7,94 @@
 
 **Projekt:** KATUARY — Your Cozy Personal Workspace 👻💜
 
-**Aktueller Fokus:** Das erste eigene Hauptfenster mit CUTE_COZY, Sidebar und Dashboard entwickeln.
+**Aktueller Fokus:** Savepoint nach der macOS-Prüfung des App-Grundgerüsts. Die weitere Build Route startet bei den offenen Punkten in Stage 02. React-Auffrischung, Kat programmiert selbst.
 
-**Ausgangspunkt:** Das Tauri-2-Projekt mit React, TypeScript und Vite wurde erstellt und das Standard-Desktop-Fenster erfolgreich gestartet. Der CUTE_COZY-Ordner liegt bereits unter `public/styles/CUTE_COZY/`.
+**Ausgangspunkt:** Die frühere Tür-Übung ist durch das modulare Hauptfenster mit elf erreichbaren Seitengerüsten abgelöst. CUTE_COZY liegt lokal unter `public/styles/CUTE_COZY/`. Die Einbindung steht aus.
 
 ---
 
 ## 🧭 BUILD ROUTE
 
-- [STAGE 01 · CUTE_COZY integrieren](#stage-01--cute_cozy-integrieren)
+- [STAGE 01 · Eigenes Fundament](#stage-01--eigenes-fundament)
 - [STAGE 02 · Hauptfenster und Sidebar](#stage-02--hauptfenster-und-sidebar)
 - [STAGE 03 · Dashboard-Grundstruktur](#stage-03--dashboard-grundstruktur)
+- Danach: erste alltagstaugliche Funktionen und zuverlässige Speicherung (Umfang gemeinsam konkretisieren).
 
 ---
 
-# STAGE 01 · CUTE_COZY integrieren
+# STAGE 01 · Eigenes Fundament
 
 ## 🎯 ZIEL
 
-Das bestehende CUTE_COZY Style System in die React-Anwendung einbinden und seine grundlegenden Gestaltungsmöglichkeiten ausprobieren.
-
-Am Ende zeigt KATUARY eigene, mit CUTE_COZY gestaltete Elemente statt ausschließlich das Tauri-Standarddesign.
+Das Tauri-Grundgerüst durch erste eigene React-Inhalte ersetzen, bekannte React-Konzepte auffrischen und die modulare Projektstruktur vorbereiten.
 
 ## 🔨 BAUEN
 
-### 1 · Style System anbinden
-
-- [x] Vollständigen `CUTE_COZY`-Ordner nach `public/styles/CUTE_COZY/` kopieren.
-- [ ] In `index.html` das Stylesheet nach den Anweisungen der CUTE_COZY-README einbinden.
-- [ ] Prüfen, welche vorhandenen Styles aus dem Tauri-Startertemplate mit CUTE_COZY kollidieren könnten.
-- [ ] Die benötigte CUTE_COZY-Grundstruktur in der React-Oberfläche verwenden.
-
-#### 🧱 DAFÜR BRAUCHST DU
-
-**CSS-Dateien in HTML einbinden**
-
-```html
-<link rel="stylesheet" href="pfad/zur/datei.css" />
-```
-
-Der Browser lädt dadurch das angegebene Stylesheet. Für Vite-Projekte kann bei Dateien im `public/`-Ordner die konfigurierte Basis-URL relevant sein.
-
-**CSS-Klassen in React**
-
-```tsx
-<div className="beispiel-klasse">Beispielinhalt</div>
-```
-
-In React wird `className` statt des HTML-Attributs `class` verwendet.
-
-### 2 · Erste eigene Oberfläche ausprobieren
-
-- [ ] Den Aufbau der vorhandenen `App.tsx` verstehen.
-- [ ] Nicht mehr benötigte Demo-Inhalte schrittweise ersetzen.
-- [ ] Eine einfache KATUARY-Begrüßung anzeigen.
-- [ ] Eine vorhandene CUTE_COZY-Komponentenklasse ausprobieren.
-- [ ] Prüfen, ob Styles und Schriftarten korrekt dargestellt werden.
+- [x] Tauri 2 mit React, TypeScript und Vite starten.
+- [x] Demo-Inhalte in `App.tsx` durch eigene Begrüßung ersetzen.
+- [x] Mission 02: Tür-State mit `useState`, Setter, ternärem Operator und `onClick` umsetzen.
+- [x] Öffnen und Schließen der Tür manuell ausprobieren.
+- [x] Dynamische Buttonbeschriftung im Code ergänzen.
+- [x] Feature-based Ordnerstruktur festlegen und Ordner per `mkdir -p` anlegen.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
-**Eine einfache React-Komponente**
-
 ```tsx
-function Example() {
-  return <h1>Hallo!</h1>;
+// Zustand merken
+const [isOpen, setIsOpen] = useState(false);
+
+// Zustand einmal umdrehen
+function toggle() {
+  setIsOpen((previous) => !previous);
 }
-
-export default Example;
 ```
 
-Eine React-Komponente ist eine Funktion, die JSX zurückgibt. Damit können wir unsere Oberfläche in kleinere, verständliche Bestandteile aufteilen.
+`previous` = bisheriger State; `!` = Boolean umdrehen. Beim Klick die Funktion übergeben (`onClick={toggle}`), nicht direkt beim Rendern aufrufen.
 
 ## ✅ FERTIG, WENN
 
-- [ ] KATUARY startet weiterhin erfolgreich als Desktop-App.
-- [ ] Die eigene Begrüßung wird angezeigt.
-- [ ] CUTE_COZY-Styling ist sichtbar.
-- [ ] Keine erkennbaren Stylingkonflikte verhindern die Nutzung.
+- [x] Die eigene Begrüßung erscheint im Desktop-Fenster.
+- [x] Der State lässt sich über einen Button ändern und der Statustext reagiert.
+- [x] Die bestätigte Ordnerstruktur ist angelegt.
+
+Die Tür ist eine Übung, keine fertige Sidebar. CUTE_COZY-Styling folgt nach der funktionalen Grundstruktur in Stage 02.
+
+---
+
+## 📂 Bestätigte Frontend-Struktur
+
+Die Ordner sind angelegt. Im Baum stehen vorhandene Komponenten und die vereinbarten Beispielnamen für spätere Dateien.
+
+```text
+src/
+├── components/
+│   ├── layout/       # Sidebar.tsx, Sidebar.css, Header.tsx, AppLayout.tsx
+│   └── ui/           # Button.tsx, Card.tsx, Modal.tsx
+├── features/
+│   ├── dashboard/    # Dashboard.tsx, Dashboard.css
+│   │   └── widgets/  # WelcomeWidget, CalendarWidget, TasksWidget, QuickCapture
+│   ├── calendar/     # Calendar.tsx, Calendar.css, EventForm.tsx, calendar.types.ts
+│   ├── tasks/        # Tasks.tsx, TaskItem.tsx
+│   ├── notes/        # Notes.tsx
+│   ├── dingsies/     # Dingsies.tsx
+│   ├── dev-center/   # DevCenter.tsx
+│   ├── creative/     # Creative.tsx
+│   ├── eava/         # Eava.tsx
+│   ├── website-studio/ # WebsiteStudio.tsx
+│   ├── private-vault/  # PrivateVault.tsx
+│   └── settings/       # Settings.tsx
+├── hooks/
+├── services/
+├── types/
+├── utils/
+├── App.tsx
+├── App.css
+└── main.tsx
+```
+
+PascalCase für Komponenten, kebab-case für Feature-Ordner. Zusammengehörige Styles, Typen und Bausteine möglichst beim Feature halten; gemeinsame Komponenten und Logik nur bei tatsächlichem Wiederverwendungsbedarf auslagern. Vault-UI im Feature-Ordner ist keine Sicherheitsgrenze: geschützte native Speicherung und Schnittstellen müssen separat abgesichert werden.
+
+KATCOMMENTS™ v0.2: nummerierte Abschnitte bei größeren Dateien, natürliche deutsche Kommentare, kleine Gedankenstützen und technische Spickzettel. Originale Vaelira `style.css` als Primärreferenz, `alchemy.js` ergänzend für Programmlogik.
 
 ---
 
@@ -99,11 +110,13 @@ Es besteht aus einem Header, einer schmalen ein- und ausklappbaren Sidebar sowie
 
 ### 1 · Grundlayout erstellen
 
-- [ ] Eine verständliche Komponentenstruktur für das Hauptfenster überlegen.
-- [ ] Header mit KATUARY-Identität erstellen.
-- [ ] Schmale linke Sidebar gestalten.
-- [ ] Zentralen Arbeitsbereich einrichten.
-- [ ] Das Layout mit vorhandenen CUTE_COZY-Styles gestalten.
+- [x] Eine verständliche Komponentenstruktur für das Hauptfenster überlegen und die Ordner anlegen.
+- [x] Mission 03: `src/components/layout/Sidebar.tsx` anlegen und als Komponente aus `App.tsx` verwenden.
+- [x] Tür-Übung durch echte Layout- und Sidebar-Logik ersetzen; bewährtes State-Muster übernehmen.
+- [x] Header mit KATUARY-Identität erstellen.
+- [x] Schmale linke Sidebar als funktionalen Layout-Bereich anlegen.
+- [x] Zentralen Arbeitsbereich einrichten.
+- [x] Grundlayout zunächst funktional zusammensetzen; Styling in Schritt 4.
 
 #### 🧱 DAFÜR BRAUCHST DU
 
@@ -124,9 +137,9 @@ Komponenten können andere Komponenten enthalten. Dadurch müssen Header, Naviga
 
 ### 2 · Sidebar einklappbar machen
 
-- [ ] Einen React-State für den Sidebar-Zustand erstellen.
-- [ ] Einen Button zum Ein- und Ausklappen ergänzen.
-- [ ] Im eingeklappten Zustand eine schmale Icon-Navigation anzeigen.
+- [x] Einen React-State für den Sidebar-Zustand erstellen.
+- [x] Einen Button zum Ein- und Ausklappen ergänzen.
+- [x] Im eingeklappten Zustand eine schmale Icon-Navigation anzeigen.
 - [ ] Prüfen, ob der Arbeitsbereich die verfügbare Breite sinnvoll nutzt.
 
 #### 🧱 DAFÜR BRAUCHST DU
@@ -147,19 +160,57 @@ Mit der Setter-Funktion können wir den Zustand ändern. React rendert danach di
 
 ### 3 · Erste Navigation vorbereiten
 
-- [ ] Dashboard als Startansicht festlegen.
-- [ ] Erste Navigationspunkte als UI-Elemente erstellen.
-- [ ] Eine einfache Navigation zwischen Beispielansichten ermöglichen.
+- [x] Dashboard als Startansicht festlegen.
+- [x] Erste Navigationspunkte als UI-Elemente erstellen.
+- [x] Alle elf Seitengerüste über `activePage` und Conditional Rendering in `App.tsx` anbinden.
+- [x] Den ausgewählten Eintrag über `nav-active` kennzeichnen.
 - [ ] Aktuell ausgewählten Bereich sichtbar hervorheben.
 
-Die endgültige Navigation und sämtliche späteren Workspace-Bereiche müssen dafür noch nicht feststehen.
+Die bestätigten Hauptbereiche stehen in `PROJECT_START.md`. Die Platzhalteransichten sind technisch zugeordnet. Kat hat alle Seitenwechsel im macOS-Fenster bestätigt. Die Nachweise stehen in `PROJECT_TESTING.md`.
+
+### 4 · CUTE_COZY und Layout-Styling (nach funktionaler Grundstruktur)
+
+- [x] Vollständigen `CUTE_COZY`-Ordner nach `public/styles/CUTE_COZY/` kopieren.
+- [ ] In `index.html` das Stylesheet nach den Anweisungen der CUTE_COZY-README einbinden.
+- [ ] Prüfen, welche vorhandenen Styles aus dem Tauri-Startertemplate mit CUTE_COZY kollidieren könnten.
+- [ ] Die benötigte CUTE_COZY-Grundstruktur in der React-Oberfläche verwenden.
+- [ ] Schriftarten, Originalassets und Runtime-Dateien im lokalen Build prüfen. Die vollständige CUTE_COZY-Bibliothek darf im lokalen App-Build enthalten sein. Private Assets und Build-Ausgaben bleiben außerhalb des öffentlichen GitHub-Repositorys.
+- [ ] Starter-CSS auf Konflikte prüfen; CUTE_COZY-JavaScript nicht blind parallel zu React-Events aktivieren.
+
+Styling darf Codex erst auf ausdrücklichen Auftrag umsetzen. Kat behält die kreative Richtung und programmiert die Anwendungslogik.
+
+#### 🧱 DAFÜR BRAUCHST DU
+
+**CSS-Dateien in HTML einbinden**
+
+```html
+<link rel="stylesheet" href="pfad/zur/datei.css" />
+```
+
+Der Browser lädt dadurch das angegebene Stylesheet. Für Vite-Projekte kann bei Dateien im `public/`-Ordner die konfigurierte Basis-URL relevant sein.
+
+**CSS-Klassen in React**
+
+```tsx
+<div className="beispiel-klasse">Beispielinhalt</div>
+```
+
+In React wird `className` statt des HTML-Attributs `class` verwendet.
+
+### 5 · Fenster und Sidebar lokal wiederherstellen
+
+- [x] Das Tauri Window State Plugin für das Desktop-Hauptfenster registrieren.
+- [x] Die Sidebar mit Lazy State Initialization aus `localStorage` starten und Änderungen mit `useEffect` speichern.
+- [x] Fenstergröße, Fensterposition und den gespeicherten Sidebar-Zustand nach App-Neustart in der macOS-Entwicklungsinstanz prüfen (T014, T015).
+- [ ] Maximierungszustand und weitere Neustartfälle separat prüfen. Die Details stehen in `PROJECT_TESTING.md`.
 
 ## ✅ FERTIG, WENN
 
-- [ ] Header, Sidebar und Arbeitsbereich sichtbar sind.
-- [ ] Die Sidebar ein- und ausgeklappt werden kann.
-- [ ] Die Hauptansicht über die Navigation gewechselt werden kann.
+- [x] Header, Sidebar und Arbeitsbereich sichtbar sind.
+- [x] Die Sidebar ein- und ausgeklappt werden kann.
+- [x] Die Hauptansicht über die Navigation gewechselt werden kann.
 - [ ] Das Layout bei unterschiedlichen Fenstergrößen benutzbar bleibt.
+- [ ] CUTE_COZY sichtbar integriert ist und keine erkennbaren Stylingkonflikte auftreten.
 
 ---
 
@@ -175,7 +226,7 @@ Das Dashboard soll bereits wie KATUARY aussehen, auch wenn die Widgets zunächst
 
 ### 1 · Dashboard-Layout
 
-- [ ] Begrüßungsbereich erstellen.
+- [x] Begrüßungsbereich erstellen.
 - [ ] Ein responsives Raster für Widgets aufbauen.
 - [ ] Eine erste Widget-Komponente entwickeln.
 - [ ] Wiederverwendbare Widget-Eigenschaften überlegen.
@@ -209,10 +260,16 @@ Der geplante Widget-Bearbeitungsmodus mit Drag-and-drop, Größenänderungen, Hi
 
 ## ✅ FERTIG, WENN
 
-- [ ] Das Dashboard als Startseite geöffnet werden kann.
+- [x] Das Dashboard beim Öffnen im macOS-Fenster als Startseite erscheint (T013).
 - [ ] Mehrere Widgets sichtbar sind.
 - [ ] Widgets auf einer wiederverwendbaren Komponentenstruktur aufbauen.
 - [ ] Das Raster bei verschiedenen Fenstergrößen sinnvoll reagiert.
+
+---
+
+## 🐇 AUSBLICK · Erste alltagstaugliche Version
+
+Unverbindliche Orientierung bis Anfang März 2027: nach Stage 03 einfache lokale Speicherung, Kalender-Grundfunktionen, Aufgaben, Notizen, Dingsies und bei ausreichender Zeit Projektübersicht. Dashboard mit echten Daten verbinden, Sicherung und Wiederladen testen. Konkrete nächste Stage erst gemeinsam ausarbeiten, wenn das Fundament steht. Erweiterte Widgets, vollständige Kalenderlogik, Pocket Companion, Website Studio, ClutterScutter, Nabarvis und Private Vault bleiben langfristige Ziele. Kein Zeitdruck und keine automatische Implementierungsfreigabe.
 
 ---
 

@@ -12,16 +12,19 @@
 
 **KATUARY** is my personal desktop application for macOS and part of my **KATCODED** development universe.
 
-The idea is to create a cozy, customizable digital workspace where I can organize my everyday life, creative ideas, projects and development tools in one place.
+I build KATUARY around my own needs and plan a locally installable macOS build for my own use. This app has no public release planned. Any future public base version would be a separate project.
 
 KATUARY is designed to grow into a personal organization and command center, with features such as:
 
 - A customizable dashboard with widgets.
 - Personal spaces for different interests and projects.
-- Notes, tasks and a quick capture area for spontaneous ideas.
+- An independent personal calendar, tasks, notes and quick capture for spontaneous ideas.
 - Project management and roadmaps.
 - Integration with existing local development tools.
+- Creative spaces and selected integration with independent worldbuilding tools.
 - A private management interface for selected content published on [katcoded.de](https://katcoded.de).
+- A small mobile companion and optional, permission-controlled AI integration.
+- A separate, encrypted local-only vault for confidential files (planned; not available yet).
 
 These are long-term product goals, not a list of already completed features.
 
@@ -39,7 +42,7 @@ KATUARY is also a personal learning project. I'm developing it primarily myself 
 - **Rust / Cargo** — Tauri's native application foundation
 - **npm** — Package management
 
-The project also includes the KATCODED CUTE_COZY design resources, which are being integrated into the interface.
+The KATCODED CUTE_COZY design system, PixelKat and the Tiny Chaos Crew form the planned visual foundation. My local app builds can include the full CUTE_COZY library. The library, private assets and personal data stay outside the public GitHub repository.
 
 ---
 
@@ -73,11 +76,11 @@ Tauri launches the development server and opens the native application window.
 
 ## 📍 Status
 
-**In development · Early foundation**
+**In development · Desktop foundation**
 
-The initial Tauri, React and TypeScript application has been created and successfully launched on macOS.
+The macOS development app has a header, a collapsible sidebar and a central workspace with eleven placeholder pages. It opens on the dashboard and restores the previous window size, window position and sidebar state across restarts.
 
-The custom interface and workspace features are currently under development.
+Workspace features, storage for workspace data and CUTE_COZY integration are planned.
 
 ---
 
@@ -93,4 +96,4 @@ Website: [katcoded.de](https://katcoded.de)
 
 > 👻 Part of **KAT · DEV TOOLS** · katcoded.de
 >
-> See `DEV_TOOLS_README.md` for information about this toolkit.
+> See `dev-tools/DEV_TOOLS_README.md` for information about this toolkit.

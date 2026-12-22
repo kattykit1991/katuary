@@ -114,3 +114,50 @@ button {
     background-color: #0f0f0f69;
   }
 }
+
+.app-shell {
+  display: flex; /* Header und restliches Layout zusammenhalten */
+  flex-direction: column; /* Untereinander statt nebeneinander */
+  min-height: 100vh; /* Blankie-Fort über die gesamte Fensterhöhe */
+}
+
+/* =========================
+   APP LAYOUT
+   ========================= */
+
+.app-layout {
+  display: flex; /* Sidebar und Hauptinhalt nebeneinander */
+  flex: 1; /* Schnappt sich den übrigen Platz unter dem Header */
+}
+
+.app-content {
+  flex: 1; /* Schnappt sich den übrigen verfügbaren Platz */
+  min-width: 0; /* Darf bei kleineren Fenstern schrumpfen */
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column; /* Navigation untereinander statt Button-Polonaise */
+}
+
+/* =========================
+   SIDEBAR STATES
+   ========================= */
+
+.sidebar {
+  flex-shrink: 0; /* Sidebar nicht vom Hauptinhalt zerquetschen lassen */
+  transition: width 0.3s ease; /* Statt BONK lieber weich einklappen */
+}
+
+.sidebar-open {
+  width: 220px; /* Ausgeklappte Sidebar */
+}
+
+.sidebar-closed {
+  width: 64px; /* Eingeklappte Sidebar */
+}
+
+/* Beschriftung bei eingeklappter Sidebar verstecken */
+.sidebar-closed .sidebar-label {
+  display: none; /* Tschüss Text, Icon darf bleiben */
+}
