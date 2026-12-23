@@ -7,7 +7,7 @@
 
 **Projekt:** KATUARY — Your Cozy Personal Workspace 👻💜
 
-**Aktueller Fokus:** Das CUTE_COZY-Grundgerüst ist visuell abgenommen. Als nächster funktionaler Bereich ist der Kalender vorgesehen. React-Auffrischung, Kat programmiert selbst.
+**Aktueller Fokus:** Das CUTE_COZY-Grundgerüst ist visuell abgenommen. Die interaktive Dingsies-Pinnwand steht. Als Nächstes folgt die lokale Datenhaltung. React-Auffrischung, Kat programmiert selbst.
 
 **Ausgangspunkt:** Die frühere Tür-Übung ist durch das modulare Hauptfenster mit elf erreichbaren Seitengerüsten abgelöst. CUTE_COZY liegt lokal unter `public/styles/CUTE_COZY/`. Die Oberfläche nutzt das lokale Paket.
 
@@ -18,7 +18,7 @@
 - [STAGE 01 · Eigenes Fundament](#stage-01--eigenes-fundament)
 - [STAGE 02 · Hauptfenster und Sidebar](#stage-02--hauptfenster-und-sidebar)
 - [STAGE 03 · Dashboard-Grundstruktur](#stage-03--dashboard-grundstruktur)
-- Danach: erste alltagstaugliche Funktionen und zuverlässige Speicherung (Umfang gemeinsam konkretisieren).
+- [Interaktive Dingsies-Pinnwand und lokale Datenhaltung](#interaktive-dingsies-pinnwand-und-lokale-datenhaltung)
 
 ---
 
@@ -267,9 +267,20 @@ Der geplante Widget-Bearbeitungsmodus mit Drag-and-drop, Größenänderungen, Hi
 
 ---
 
+## Interaktive Dingsies-Pinnwand und lokale Datenhaltung
+
+- [x] Dingsies erstellen, bearbeiten, speichern, abbrechen und löschen. Neue Zettel wechseln automatisch zwischen Rosé, Mint und Lavendel. Wichtigkeit kann markiert und zurückgenommen werden.
+- [x] Für neue Zettel anhand bestehender Positionen und Abmessungen einen freien Platz suchen. Beim manuellen Ziehen sind Überlappungen zulässig. Der gegriffene Zettel kommt nach vorne.
+- [x] Die Pinnwand anhand der äußeren Zettel nach rechts und unten mitwachsen lassen. Lange Anzeige- und Bearbeitungsinhalte sind im Zettel scrollbar, die Aktionsleiste bleibt außerhalb des Scrollbereichs.
+- [ ] Als Nächstes lokale SQLite-Datenhaltung mit separater Datenschicht und frei wählbarem Datenverzeichnis umsetzen. Derzeit liegen die Dingsies ausschließlich im React-State und gehen beim Verlassen der Ansicht oder beim App-Neustart verloren.
+
+Prüfstatus und persönliche Bestätigung stehen in `PROJECT_TESTING.md`. Die späteren Produktwünsche stehen in `PROJECT_START.md`.
+
+---
+
 ## 🐇 AUSBLICK · Erste alltagstaugliche Version
 
-Unverbindliche Orientierung bis Anfang März 2027: nach Stage 03 einfache lokale Speicherung, Kalender-Grundfunktionen, Aufgaben, Notizen, Dingsies und bei ausreichender Zeit Projektübersicht. Dashboard mit echten Daten verbinden, Sicherung und Wiederladen testen. Konkrete nächste Stage erst gemeinsam ausarbeiten, wenn das Fundament steht. Erweiterte Widgets, vollständige Kalenderlogik, Pocket Companion, Website Studio, ClutterScutter, Nabarvis und Private Vault bleiben langfristige Ziele. Kein Zeitdruck und keine automatische Implementierungsfreigabe.
+Unverbindliche Orientierung bis Anfang März 2027: nach der lokalen Dingsies-Speicherung Kalender-Grundfunktionen, Aufgaben, Notizen und bei ausreichender Zeit Projektübersicht. Dashboard mit echten Daten verbinden, Sicherung und Wiederladen testen. Konkrete nächste Stage erst gemeinsam ausarbeiten, wenn das Fundament steht. Erweiterte Widgets, vollständige Kalenderlogik, KATUANION, Website Studio, ClutterScutter, Nabarvis und Private Vault bleiben langfristige Ziele. Kein Zeitdruck und keine automatische Implementierungsfreigabe.
 
 ---
 

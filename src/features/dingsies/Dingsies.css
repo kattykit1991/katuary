@@ -1,0 +1,208 @@
+/* =========================
+   1. SCHNELLERFASSUNG
+   ========================= */
+
+.dingsies-heading {
+  justify-content: space-between;
+}
+
+.dingsies-nibbs {
+  display: block;
+  object-fit: contain;
+  pointer-events: none; /* Nibbs schaut nur zu */
+}
+
+.dingsies-create {
+  align-self: flex-start;
+}
+
+/* =========================
+   2. PINNWAND
+   ========================= */
+
+.dingsies-board-title {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
+
+.dingsies .dingsies-board {
+  position: relative; /* Hier beginnt x = 0, y = 0 für jeden Zettel */
+  isolation: isolate;
+
+  inline-size: 100%;
+  block-size: clamp(22rem, 55vh, 32rem);
+
+  flex-shrink: 0; /* Unsere Pinnwand nicht zusammenquetschen */
+
+  overflow: visible; /* Die Seite scrollt, nicht die Pinnwand */
+
+  background: var(--kat-folder-gradient);
+  box-shadow: inset 0 0 0 0.375rem var(--kat-surface);
+}
+
+.dingsies-board:focus-visible {
+  outline: var(--kat-focus-width) solid var(--kat-focus);
+  outline-offset: var(--kat-focus-offset);
+}
+
+.dingsies-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 100%;
+  padding: 1rem;
+  color: var(--kat-text-muted);
+  text-align: center;
+}
+
+.dingsies-empty p {
+  margin: 0;
+}
+
+/* =========================
+   3. POST-ITS & AKTIONEN
+   ========================= */
+
+.dingsie-note {
+  --dingsie-paper: var(--kat-lavender);
+  display: flex;
+  flex-direction: column;
+  inline-size: clamp(11rem, 42vw, 15rem);
+  max-block-size: clamp(13rem, 55vh, 20rem);
+  padding: 1rem;
+  background: var(--dingsie-paper);
+  border: 1px solid var(--kat-art-border);
+  border-radius: 0.25rem 0.25rem var(--kat-radius-control) 0.25rem;
+  box-shadow: var(--kat-shadow-card);
+}
+
+.dingsie-note[data-color="pink"] {
+  --dingsie-paper: var(--kat-pink);
+}
+
+.dingsie-note[data-color="mint"] {
+  --dingsie-paper: var(--kat-fresh);
+}
+
+.dingsie-note[data-color="cream"] {
+  --dingsie-paper: var(--kat-cream);
+}
+
+.kat-ui .dingsie-note .dingsie-important-button {
+  position: absolute;
+  inset-block-start: -0.5rem;
+  inset-inline-end: -0.875rem; /* Sitzt auf der Ecke und braucht keinen Platz im Text */
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-block-size: 0;
+  padding: 0.25rem;
+  border-color: var(--kat-art-border);
+  border-radius: var(--kat-radius-control);
+}
+
+.dingsie-important-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.dingsie-important-outline {
+  fill: var(--kat-strong);
+}
+
+.dingsie-important-fill {
+  fill: var(--kat-cream);
+}
+
+.dingsie-important-button[aria-pressed="true"] .dingsie-important-fill {
+  fill: #c82b43; /* Rot gehört hier nur zur Wichtig-Markierung */
+}
+
+.dingsie-content {
+  min-block-size: 0; /* Text scrollt, sobald der Zettel seine Maximalhöhe erreicht */
+  overflow: auto;
+  padding: 0.3125rem; /* Platz für den Fokusrahmen der Eingabefelder */
+  margin: -0.3125rem;
+}
+
+.dingsie-content:focus-visible {
+  outline: var(--kat-focus-width) solid var(--kat-focus);
+  outline-offset: 1px;
+}
+
+.dingsie-editor {
+  gap: 0.5rem;
+}
+
+.kat-ui .dingsie-note .dingsie-editor :is(input, textarea) {
+  padding: 0.375rem 0.5rem;
+  background: color-mix(in srgb, var(--dingsie-paper) 55%, var(--kat-surface));
+}
+
+.dingsie-editor :is(input, textarea):focus-visible {
+  outline-offset: 1px;
+}
+
+.dingsie-note h3 {
+  margin: 0 0 0.375rem;
+  font-size: 1.125rem;
+}
+
+.dingsie-note p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap; /* Absätze bleiben so, wie Kat sie eingefangen hat */
+}
+
+.dingsie-toolbar {
+  flex-shrink: 0; /* Die Aktionen bleiben außerhalb des scrollenden Texts */
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--kat-art-border);
+}
+
+.dingsie-actions {
+  gap: 0.25rem;
+}
+
+.kat-ui .dingsie-actions .kat-button {
+  inline-size: 1.875rem;
+  block-size: 1.875rem;
+  min-block-size: 0;
+  padding: 0.25rem;
+  border-radius: var(--kat-radius-control);
+}
+
+.dingsie-actions .kat-button:disabled .kat-icon {
+  opacity: 0.6; /* Gilt auch für SVG-Dateien mit eigener Strichfarbe */
+}
+
+/* =========================
+   4. DINGSIE DRAG HANDLE
+   ========================= */
+
+.dingsie-drag-handle {
+  position: absolute;
+  inset-block-start: -0.375rem;
+  inset-inline-start: 50%;
+
+  inline-size: 2.75rem;
+  block-size: 0.75rem;
+
+  padding: 0;
+  background: var(--kat-soft);
+  border: 1px solid var(--kat-art-border);
+  border-radius: 0;
+
+  transform: translateX(-50%) rotate(-5deg);
+
+  cursor: grab; /* Hier darf Kat den Blerps greifen */
+  touch-action: none; /* Ziehen statt Scroll-Gesten */
+  user-select: none;
+  z-index: 2;
+}
+
+.dingsie-drag-handle:active {
+  cursor: grabbing; /* Blerps erfolgreich eingefangen */
+}

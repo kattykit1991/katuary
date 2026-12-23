@@ -64,7 +64,7 @@ Die folgenden Anforderungen gehören zur bestätigten Designrichtung. Ihre Zuord
 | FR013 | Kalender mit Tages-, Wochen-, Monats-, Jahres- und Listenansichten, ein-/ausblendbaren farbigen Unterkalendern, ganztägigen Terminen, Wiederholungen und Erinnerungen. | Open | Not Reviewed |
 | FR014 | Aufgaben mit Status, Prioritäten und Fälligkeit verwalten; langfristig Checklisten und Routinen unterstützen. | Open | Not Reviewed |
 | FR015 | Persönliche Notizen und eigene Ablagen erstellen, organisieren und bearbeiten. | Open | Not Reviewed |
-| FR016 | Dingsies unkompliziert erfassen und später optional zuordnen, ohne verpflichtende Umwandlung. | Open | Not Reviewed |
+| FR016 | Dingsies unkompliziert erfassen und später optional zuordnen, ohne verpflichtende Umwandlung. | In Progress | Not Reviewed |
 | FR017 | Projekte mit Status, Notizen und Roadmaps verwalten und mit Aufgaben, Terminen und Deadlines verknüpfen. | Open | Not Reviewed |
 | FR018 | Echte Workspace-Daten dauerhaft speichern, nach Neustart wieder laden, sichern und wiederherstellen. | Open | Not Reviewed |
 
@@ -108,7 +108,7 @@ Kat hat die aktuelle React-Oberfläche im nativen Tauri-Entwicklungsfenster genu
 
 Kat hat Hauptfenster und Sidebar (T005, T006), Dashboard-Start (T013) und alle elf Seitenwechsel (T016) im macOS-Entwicklungsfenster bestätigt (FR004–FR007). T012 belegt die Zuordnung zusätzlich im Code. Kat hat CUTE_COZY und die aktive Hervorhebung persönlich visuell abgenommen (FR003, T003, T007, T018). PixelKat und die Tiny Chaos Crew sind im Dashboard eingebunden. Der Widget-Anteil von FR026 und die Prüfung mit Widgets (T009) bleiben offen. Die frühere Tür-Übung ist separat unter T010 dokumentiert.
 
-Die fachlichen Anforderungen an Kalender, Aufgaben und weitere Workspace-Bereiche bleiben offen. Die lokale Speicherung von Fenster und Sidebar (T014, T015) betrifft Oberflächeneinstellungen. FR018 zu Workspace-Daten bleibt offen.
+FR016 ist teilweise umgesetzt. Dingsies lassen sich im Arbeitsspeicher erfassen und auf der Pinnwand bearbeiten. Die optionale Zuordnung steht aus. Die fachlichen Anforderungen an Kalender, Aufgaben und weitere Workspace-Bereiche bleiben offen. Die lokale Speicherung von Fenster und Sidebar (T014, T015) betrifft Oberflächeneinstellungen. FR018 zu Workspace-Daten bleibt offen. Der frühere Arbeitstitel Pocket Companion in FR024 bezeichnet den geplanten Apple-Begleiter KATUANION.
 
 ---
 

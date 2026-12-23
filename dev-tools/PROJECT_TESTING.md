@@ -138,6 +138,12 @@ Ein Status beschreibt das aktuelle Prüfergebnis, nicht den Implementierungsstan
 - **Technische Prüfung durch Codex:** TypeScript, Vite-Build mit Basis `/` und Test-Unterpfad `/katuary-test/`, Asset-Pfade, Cargo offline mit Lockfile und `git diff --check` erfolgreich. Das eigene EAvA-Icon liegt unter `public/icons/magic-stars.svg`. Navigation und Zustandsspeicherung sind im Vergleich zum vorigen Savepoint unverändert.
 - **Vite-Hinweis:** Nur beim Test-Unterpfad konnte Vite die präfixierte öffentliche CSS-URL beim Build nicht direkt auflösen und ließ sie für die Laufzeit stehen. HTML-Link, kopiertes Stylesheet und dessen lokale Abhängigkeiten wurden im Build geprüft. Die lokale Tauri-Konfiguration verwendet die Standardbasis `/`, deren Build ohne diesen Hinweis durchlief.
 
+### Dingsies-Savepoint · 23.12.2026
+
+- **Persönliche Funktionstests:** Kat hat bestätigt, dass sie Dingsies bereits persönlich ausprobiert hat. Einzelne Testschritte, Ergebnisse je Funktion und genaue Testbedingungen wurden im Savepoint-Auftrag nicht benannt.
+- **Statischer Codeabgleich durch Codex:** Erstellen, Editieren, Speichern, Abbrechen, Löschen, Farbwechsel bei neuen Zetteln und Wichtigkeitsmarkierung sind implementiert. Die Platzsuche für neue Zettel vermeidet belegte Flächen. Beim freien Ziehen sind Überlappungen erlaubt. Die Pinnwand wächst mit den Zettelpositionen, lange Inhalte scrollen innerhalb der Zettel. Die Dingsies liegen nur im React-State.
+- **Technische Ausführung durch Codex:** TypeScript mit `tsc --noEmit`, Vite-Produktionsbuild in einem temporären Verzeichnis und `git diff --check` erfolgreich. Keine eigene GUI-Prüfung.
+
 ### Offene Prüfungen
 
 - **T009:** Die Prüfung verschiedener Fenstergrößen mit Widgets folgt, sobald diese verfügbar sind.

@@ -78,9 +78,9 @@ Tauri launches the development server and opens the native application window.
 
 **In development · Desktop foundation**
 
-The macOS development app has a header, a collapsible sidebar and a central workspace with eleven placeholder pages. It opens on the dashboard and restores the previous window size, window position and sidebar state across restarts.
+The macOS development app has a header, a collapsible sidebar and a central workspace with eleven sections. It opens on the dashboard and restores the previous window size, window position and sidebar state across restarts.
 
-The CUTE_COZY interface is in place. The calendar is the next planned workspace feature.
+The CUTE_COZY interface includes an interactive Dingsies board. Notes can be created, edited, marked as important, deleted and moved freely. Notes are currently held in memory. Local SQLite storage is the next planned step.
 
 ---
 
